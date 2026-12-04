@@ -1,0 +1,165 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-christmas-red: #c62828;
+  --color-forest-green: #14532d;
+  --color-gold: #f5c542;
+  --color-snow-white: #ffffff;
+  --color-dark-bg: #071b16;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    background-color: #071b16;
+    color: #ffffff;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #071b16;
+    background-image:
+      radial-gradient(circle at 18% 12%, rgba(20, 83, 45, 0.45) 0%, transparent 42%),
+      radial-gradient(circle at 82% 24%, rgba(198, 40, 40, 0.16) 0%, transparent 38%),
+      radial-gradient(circle at 50% 80%, rgba(20, 83, 45, 0.32) 0%, transparent 55%);
+    min-height: 100dvh;
+  }
+
+  /* Custom focus styling for accessibility */
+  *:focus-visible {
+    outline: 2px solid #f5c542;
+    outline-offset: 3px;
+  }
+}
+
+/* Custom scrollbar matching Christmas Wonderland palette */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #071b16;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #14532d 0%, #c62828 100%);
+  border-radius: 999px;
+  border: 2px solid #071b16;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #1e7340 0%, #f5c542 100%);
+}
+
+/* Glassmorphism surfaces */
+.glass-card {
+  background: linear-gradient(
+    145deg,
+    rgba(18, 62, 46, 0.68) 0%,
+    rgba(7, 27, 22, 0.86) 100%
+  );
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 22px 48px -18px rgba(0, 0, 0, 0.65);
+}
+
+.glass-card-gold {
+  background: linear-gradient(
+    145deg,
+    rgba(20, 83, 45, 0.65) 0%,
+    rgba(7, 27, 22, 0.9) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(245, 197, 66, 0.28);
+  box-shadow: 0 24px 52px -18px rgba(0, 0, 0, 0.72);
+}
+
+/* 3D Perspective wrapper for tilt cards */
+.perspective-stage {
+  perspective: 1100px;
+}
+
+/* Twinkling Christmas Lights Animation */
+@keyframes bulb-twinkle-a {
+  0%, 100% {
+    opacity: 1;
+    filter: brightness(1.2);
+  }
+  50% {
+    opacity: 0.45;
+    filter: brightness(0.8);
+  }
+}
+
+@keyframes bulb-twinkle-b {
+  0%, 100% {
+    opacity: 0.5;
+    filter: brightness(0.85);
+  }
+  50% {
+    opacity: 1;
+    filter: brightness(1.25);
+  }
+}
+
+.bulb-a {
+  animation: bulb-twinkle-a 2.4s ease-in-out infinite;
+}
+
+.bulb-b {
+  animation: bulb-twinkle-b 2.8s ease-in-out infinite;
+}
+
+/* Subtle gold star sparkle */
+@keyframes star-pulse {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scale(1.25) rotate(12deg);
+    opacity: 1;
+  }
+}
+
+.star-sparkle {
+  animation: star-pulse 3.4s ease-in-out infinite;
+}
+
+/* Continuous gentle snowfall keyframes (hardware-accelerated) */
+@keyframes snow-fall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(var(--snow-sway, 18px), 45vh, 0) rotate(180deg);
+  }
+  100% {
+    transform: translate3d(calc(var(--snow-sway, 18px) * -0.5), 105vh, 0) rotate(360deg);
+  }
+}
+
+.snowflake-particle {
+  will-change: transform;
+  animation: snow-fall var(--snow-duration, 12s) linear infinite;
+  animation-delay: var(--snow-delay, 0s);
+}
+
+/* Respect reduced motion globally */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .bulb-a,
+  .bulb-b,
+  .star-sparkle,
+  .snowflake-particle {
+    animation: none !important;
+  }
+}
