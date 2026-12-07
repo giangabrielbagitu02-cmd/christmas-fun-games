@@ -1,5 +1,5 @@
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
-import { ArrowRight, MapPin, Users } from 'lucide-react';
+import { ArrowRight, Clock, MapPin, Users } from 'lucide-react';
 import GameVisuals from './GameVisuals';
 
 const TONE_CLASSES = {
@@ -61,7 +61,7 @@ export default function GameCard({ game, index, onSelect }) {
         onClick={() => onSelect(game)}
         className={`glass-card group relative flex h-full cursor-pointer flex-col justify-between rounded-2xl p-5 transition-colors duration-300 sm:p-6 ${tone.ring}`}
       >
-        {/* Top Row: Game Number & Duration Badge */}
+        {/* Top Row: Game Number & Location Badge */}
         <div>
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span
@@ -75,7 +75,7 @@ export default function GameCard({ game, index, onSelect }) {
             </span>
           </div>
 
-          {/* Game Title */}
+          {/* Game Title & Tag */}
           <h3 className="mt-4 font-display text-2xl font-extrabold tracking-tight text-snow-white transition-colors group-hover:text-gold">
             {game.name}
           </h3>
@@ -94,14 +94,27 @@ export default function GameCard({ game, index, onSelect }) {
           </p>
         </div>
 
-        {/* Bottom Metadata & VIEW DETAILS Button */}
+        {/* Bottom Metadata: Participants, Duration (if applicable), PIC & VIEW DETAILS */}
         <div className="mt-5 border-t border-white/10 pt-4">
-          <div className="mb-4 flex items-center justify-between gap-2 text-xs text-snow-muted">
-            <span className="inline-flex items-center gap-1.5 truncate">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-snow-muted">
+            <span className="inline-flex items-center gap-1.5">
               <Users className="h-3.5 w-3.5 shrink-0 text-gold" aria-hidden="true" />
-              <span className="truncate">PIC: {game.pic.join(', ')}</span>
+              <span>{game.participantSummary}</span>
             </span>
+            {game.duration && (
+              <span className="inline-flex items-center gap-1 rounded-md border border-white/15 bg-dark-bg/70 px-2 py-0.5 font-mono text-[11px] font-semibold text-gold">
+                <Clock className="h-3 w-3" aria-hidden="true" />
+                {game.duration}
+              </span>
+            )}
           </div>
+
+          <p className="mb-4 truncate text-xs text-snow-muted">
+            <span className="font-semibold text-snow-white">
+              {game.overallPic ? 'Overall PIC' : 'PIC'}:
+            </span>{' '}
+            {game.pic.join(', ')}
+          </p>
 
           <button
             type="button"

@@ -1,9 +1,9 @@
 // ============================================================================
-// DATA KONFIGURASI EVENT & LIMA PERMAINAN CHRISTMAS FUN GAMES
+// CENTRALIZED DATA CONFIGURATION – CHRISTMAS FUN GAMES 2026
 // SD DIAN HARAPAN DAAN MOGOT – CHRISTMAS CELEBRATION 2026
 //
-// File ini dipisahkan dari komponen tampilan agar guru & panitia dapat dengan
-// mudah memperbarui nama PIC, lokasi, peraturan, maupun jadwal acara di sini.
+// Update PIC names, station assignments, participants, equipment, rules,
+// locations, durations, or class schedules here without touching components.
 // ============================================================================
 
 export const EVENT_INFO = {
@@ -14,7 +14,7 @@ export const EVENT_INFO = {
   description:
     'Get ready for an exciting Christmas celebration filled with fun challenges, teamwork, laughter, and unforgettable memories!',
   dateLabel: 'Rabu, 16 Desember 2026',
-  // Format lokal perangkat: Tahun, Bulan (0-indexed: 11 = Desember), Tanggal, Jam, Menit, Detik
+  // Device local time: Year, Month (0-indexed: 11 = December), Day, Hour, Min, Sec
   targetDateArgs: [2026, 11, 16, 0, 0, 0],
   afterCountdownMessage: 'MERRY CHRISTMAS & HAPPY CELEBRATION!',
   footerHeadline: 'MERRY CHRISTMAS!',
@@ -22,16 +22,20 @@ export const EVENT_INFO = {
 };
 
 export const MUSIC_CONFIG = {
-  // Ganti file audio di folder public/music/ lalu sesuaikan path di bawah ini:
-  src: '/music/christmas-wonderland.wav',
-  title: 'Christmas Wonderland Chimes',
+  // File .mp3 dikonversi lossless-compatible dari file asli WhatsApp Audio di public/music/
+  // agar kompatibel di semua browser tanpa menghapus file asli maupun .mpeg.
+  src: '/music/christmas-song.mp3',
+  mpegSrc: '/music/christmas-song.mpeg',
+  title: 'Christmas Song',
   defaultEnabled: false,
+  volume: 0.45,
 };
 
 export const NAV_LINKS = [
   { id: 'home', label: 'Home' },
   { id: 'games', label: 'Games' },
   { id: 'rules', label: 'Rules' },
+  { id: 'schedule', label: 'Schedule' },
   { id: 'locations', label: 'Locations' },
   { id: 'countdown', label: 'Countdown' },
 ];
@@ -41,92 +45,133 @@ export const GAMES = [
     id: 'treasure-hunt',
     number: '01',
     name: 'TREASURE HUNT',
-    shortTag: '5 Pos Petualangan Natal',
+    shortTag: 'Christmas Clues • 5–6 Stations',
     location: 'Lapangan Dalam',
     locationZoneId: 'lapangan-dalam',
     accentColor: '#F5C542',
     badgeTone: 'gold',
     shortDescription:
-      'Petualangan seru mencari benda bertema Natal melalui 5 pos petunjuk bersama guru-guru di setiap pemberhentian.',
-    picLabel: 'PIC',
-    pic: ['Ms Lina'],
-    clueTheme: 'Christmas Theme',
+      'An exciting mission searching for Christmas-themed objects across 5 stations (Grades 1–4) or 6 stations (Grades 5–6) guided by station teachers.',
+    overallPic: 'Ms. Lina',
+    picLabel: 'Overall PIC',
+    pic: ['Ms. Lina'],
+    clueTheme: 'Christmas Clues',
     posts: [
-      { pos: 'Pos 1', officers: 'Bu Sonya dan Zheng Laoshi' },
-      { pos: 'Pos 2', officers: 'Bu Ayu dan Bu Julia' },
-      { pos: 'Pos 3', officers: 'Bu Indar dan He Laoshi' },
-      { pos: 'Pos 4', officers: 'Stella Laoshi dan Ella Laoshi' },
-      { pos: 'Pos 5', officers: 'Ms. Santi dan Mr. Ryan' },
+      { pos: 'Pos 1', officers: 'Bu Sonya and Zheng Laoshi', gradesScope: 'Grades 1–6', isExclusive: false },
+      { pos: 'Pos 2', officers: 'Bu Ayu and Bu Julia', gradesScope: 'Grades 1–6', isExclusive: false },
+      { pos: 'Pos 3', officers: 'Stella Laoshi and Ella Laoshi', gradesScope: 'Grades 1–6', isExclusive: false },
+      { pos: 'Pos 4', officers: 'Bu Indar and He Laoshi', gradesScope: 'Grades 1–6', isExclusive: false },
+      { pos: 'Pos 5', officers: 'Ms. Santi and Mr. Ryan', gradesScope: 'Grades 1–6', isExclusive: false },
+      {
+        pos: 'Pos 6',
+        officers: 'Ms. Lina',
+        gradesScope: 'EXCLUSIVE for Grades 5–6',
+        isExclusive: true,
+      },
     ],
-    participants: 'Semua siswa.',
-    participantBreakdown: [],
-    preparation: null,
-    durationBadge: 'Pos 1 → Pos 5',
-    winCondition: 'Kelas tercepat menyelesaikan seluruh misi dengan tepat dari Pos 1 sampai Pos 5.',
+    stationSummary: {
+      grades1to4: '5 stations (Pos 1–Pos 5)',
+      grades5to6: '6 stations (Pos 1–Pos 6)',
+    },
+    participants: 'All students.',
+    participantSummary: 'All students',
+    participantBreakdown: [
+      'Grades 1–4: 5 stations (Pos 1–Pos 5)',
+      'Grades 5–6: 6 stations (Pos 1–Pos 6)',
+    ],
+    equipment: [],
+    preparation:
+      'Grades 1–4 complete Pos 1–Pos 5 (5 stations). Pos 6 with Ms. Lina is an additional station exclusively for Grades 5–6.',
+    preparationTitle: 'Station Logic (Grades 1–4 vs Grades 5–6)',
+    duration: null,
+    durationBadge: '5–6 Stations',
+    winCondition:
+      'The class that completes all assigned stations correctly in the shortest time.',
     rules: [
-      'Guru-guru yang bertugas membuat clue adalah guru-guru yang bertugas di setiap pos.',
-      'Akan terdapat 5 pos pemberhentian.',
-      'Setiap pos memiliki 2 guru yang bertugas.',
-      'Siswa mencari barang-barang yang berhubungan dengan tema Natal berdasarkan clue yang diberikan pada setiap pos.',
-      'Pemenang adalah kelas yang paling cepat menyelesaikan seluruh misi dengan tepat dari Pos 1 sampai Pos 5.',
+      'Teachers assigned to each station prepare the clues for their respective stations.',
+      'Grades 1–4 will complete 5 stations.',
+      'Grades 5–6 will complete 6 stations.',
+      'Students search for Christmas-themed objects based on clues provided at each station.',
+      'Students must complete the missions correctly.',
+      'The winner is the class that completes all assigned stations correctly in the shortest time.',
     ],
-    note: null,
+    note: 'Ms. Lina serves as Overall PIC and leads the exclusive Pos 6 station for Grades 5–6.',
   },
   {
     id: 'volley-balon',
     number: '02',
     name: 'VOLLEY BALON',
-    shortTag: 'Tim Putra & Putri • 5 Menit',
+    shortTag: 'Team Match • 2 Minutes',
     location: 'Gym',
     locationZoneId: 'gym',
     accentColor: '#C62828',
     badgeTone: 'red',
     shortDescription:
-      'Pertandingan voli balon penuh tawa dan kerja sama tim antara 10 siswa per kelas selama 5 menit.',
+      'Fast-paced 2-minute beach volleyball match with 10 students per class (5 male, 5 female), plus a 1-minute overtime if tied.',
+    overallPic: null,
     picLabel: 'PIC',
     pic: ['Mr. Firman', 'Mr. Hendra', 'Ms. Jessica'],
     clueTheme: null,
     posts: [],
-    participants: '10 siswa per kelas:',
-    participantBreakdown: ['5 siswa laki-laki.', '5 siswa perempuan.'],
+    participants: '10 students per class:',
+    participantSummary: '10 students / class',
+    participantBreakdown: ['5 male students', '5 female students'],
+    equipment: ['Beach volleyball', 'Rafia rope', '2 volleyball poles'],
     preparation: null,
-    durationBadge: '5 Menit (+1 Menit Seri)',
-    winCondition: 'Kelas dengan perolehan poin terbanyak selama permainan berlangsung.',
+    preparationTitle: null,
+    duration: '2 minutes',
+    durationBadge: '2 Minutes',
+    winCondition:
+      'The team that scores the most points within the 2-minute duration (+1-minute overtime if tied).',
     rules: [
-      'Permainan dilaksanakan selama 5 menit.',
-      'Pemenang adalah kelas yang mendapatkan poin terbanyak selama permainan berlangsung.',
-      'Apabila skor masih seri pada akhir waktu permainan, diberikan perpanjangan waktu selama 1 menit.',
+      'The game lasts 2 minutes.',
+      'The winning class is the team that scores the most points within the 2-minute duration.',
+      'If the score is tied at the end of 2 minutes, an additional 1-minute overtime will be provided.',
     ],
-    note: 'Durasi utama permainan mengikuti ketentuan 5 menit. Perpanjangan waktu 1 menit jika skor seri.',
+    note: 'Official duration is 2 minutes, with a 1-minute overtime tie-breaker if scores are equal.',
   },
   {
     id: 'halang-rintang',
     number: '03',
     name: 'HALANG RINTANG',
-    shortTag: 'Estafet Sumpit & Rintangan',
+    shortTag: 'Obstacle Relay • 5 Minutes',
     location: 'Gym',
     locationZoneId: 'gym',
     accentColor: '#34D399',
     badgeTone: 'emerald',
     shortDescription:
-      'Tantangan ketangkasan melewati lintasan rintangan sambil membawa sumpit secara bergantian dalam 5 menit.',
+      'Agility obstacle relay where students walk, squat-walk, or jump while carrying chopsticks in a 5-minute race.',
+    overallPic: null,
     picLabel: 'PIC',
     pic: ['Mr. Yoel', 'Ms. Indah', 'Ms. Maria'],
     clueTheme: null,
     posts: [],
-    participants: 'Jumlah peserta per kelas:',
-    participantBreakdown: ['Kelas 1 & 2: 12 siswa.', 'Kelas 3–6: 20 siswa.'],
-    preparation: 'Siswa dihimbau membawa deker sebagai pelindung lutut.',
-    durationBadge: '5 Menit',
+    participants: 'Participants per class:',
+    participantSummary: '12 (G1–2) / 20 (G3–6)',
+    participantBreakdown: [
+      'Grades 1–2: 12 students per class.',
+      'Grades 3–6: 20 students per class.',
+    ],
+    equipment: [
+      'Knee protectors (decker) — students are encouraged to bring or wear them',
+      'Trays',
+      'Chopsticks: 120 pieces (2 packs)',
+      'PVC pipes: 6 bags',
+    ],
+    preparation: 'Students are encouraged to bring or wear knee protectors (decker) for safety during the obstacle course.',
+    preparationTitle: 'Important Preparation Notice',
+    duration: '5 minutes',
+    durationBadge: '5 Minutes',
     winCondition:
-      'Kelas yang mengumpulkan sumpit paling banyak dalam 5 menit atau paling cepat menyelesaikan seluruh tugas.',
+      'The class that collects the most chopsticks within 5 minutes, or completes the entire task first before time expires.',
     rules: [
-      'Permainan dilaksanakan selama 5 menit.',
-      'Siswa melewati rintangan dengan berjalan normal, berjalan sambil berjongkok, atau meloncat sesuai susunan rintangan panitia.',
-      'Siswa pertama membawa sumpit sambil melewati rintangan.',
-      'Sesampainya di ujung, siswa meletakkan sumpit di tempat yang sudah disediakan.',
-      'Setelah siswa pertama berhasil meletakkan sumpit dengan benar, siswa kedua melanjutkan permainan. Begitu seterusnya sampai waktu habis.',
-      'Pemenang adalah kelas yang berhasil mengumpulkan sumpit paling banyak dalam 5 menit atau kelas yang paling cepat menyelesaikan seluruh tugas sebelum waktu berakhir.',
+      'The game lasts 5 minutes.',
+      'Students must navigate the obstacle course by walking normally, walking while squatting, or jumping, depending on the obstacles prepared by the committee.',
+      'The first student carries chopsticks while navigating the obstacle course.',
+      'Upon reaching the finish line, the student places the chopsticks in the designated container.',
+      'Once the first student successfully places the chopsticks in the correct location, the second student takes their turn.',
+      'The process continues until the time runs out.',
+      'The winner is the class that collects the most chopsticks within 5 minutes, or the class that completes the entire task first before time expires.',
     ],
     note: null,
   },
@@ -134,27 +179,32 @@ export const GAMES = [
     id: 'corn-hole',
     number: '04',
     name: 'CORN HOLE',
-    shortTag: 'Ketepatan Lempar Bean Bag • 3 Menit',
-    location: 'Belum ditentukan.',
-    locationZoneId: 'tba',
+    shortTag: 'Bean Bag Target • 2 Minutes / Session',
+    location: 'Gym',
+    locationZoneId: 'gym',
     accentColor: '#F5C542',
     badgeTone: 'gold',
     shortDescription:
-      'Permainan ketepatan melempar bean bag ke sasaran papan corn hole secara bergantian per kelas dalam sesi 3 menit.',
+      'Accuracy bean bag toss challenge in the Gym where classmates take turns aiming at the cornhole board during a 2-minute session.',
+    overallPic: null,
     picLabel: 'PIC',
     pic: ['Mr. Putra', 'Mr. Daniel', 'Ms. Angel'],
     clueTheme: null,
     posts: [],
-    participants: 'Semua siswa.',
+    participants: 'All students.',
+    participantSummary: 'All students',
     participantBreakdown: [],
+    equipment: ['Cornhole board', 'Bean bags'],
     preparation: null,
-    durationBadge: '3 Menit / Sesi',
-    winCondition: 'Pemenang ditentukan berdasarkan perolehan skor terbanyak.',
+    preparationTitle: null,
+    duration: '2 minutes per session',
+    durationBadge: '2 Min / Session',
+    winCondition: 'The winner is determined by the highest total score.',
     rules: [
-      'Permainan dilaksanakan selama 3 menit untuk setiap sesi.',
-      'Semua siswa berbaris sesuai kelas masing-masing.',
-      'Setiap siswa bergantian melempar bean bag ke arah papan corn hole.',
-      'Pemenang ditentukan berdasarkan perolehan skor terbanyak.',
+      'The game lasts 2 minutes per session.',
+      'Students line up according to their respective classes.',
+      'Each student takes turns throwing a bean bag toward the cornhole board.',
+      'The winner is determined by the highest total score.',
     ],
     note: null,
   },
@@ -162,98 +212,173 @@ export const GAMES = [
     id: 'estafet-hula-hoop',
     number: '05',
     name: 'ESTAFET HULA HOOP',
-    shortTag: 'Estafet 3 Hula Hoop Berwarna',
-    location: 'Belum ditentukan.',
-    locationZoneId: 'tba',
+    shortTag: '3 Hula Hoops Team Relay',
+    location: 'Gym',
+    locationZoneId: 'gym',
     accentColor: '#C62828',
     badgeTone: 'red',
     shortDescription:
-      'Lomba kekompakan tim mengoper tiga hula hoop dari siswa pertama hingga siswa terakhir secepat mungkin.',
+      'Team coordination relay passing 3 hula hoops sequentially from the first student to the last student in the shortest time.',
+    overallPic: null,
     picLabel: 'PIC',
     pic: ['Mr. Hendry', 'Mr. Hery'],
     clueTheme: null,
     posts: [],
-    participants: 'Jumlah peserta per kelas:',
-    participantBreakdown: ['Kelas 1 & 2: 12 siswa.', 'Kelas 3–6: 20 siswa.'],
+    participants: 'Participants per class:',
+    participantSummary: '12 (G1–2) / 20 (G3–6)',
+    participantBreakdown: [
+      'Grades 1–2: 12 students per class.',
+      'Grades 3–6: 20 students per class.',
+    ],
+    equipment: ['3 hula hoops'],
     preparation: null,
-    durationBadge: '3 Hula Hoop',
-    winCondition: 'Kelas yang paling cepat mengumpulkan ketiga hula hoop sampai siswa terakhir.',
+    preparationTitle: null,
+    duration: null,
+    durationBadge: '3 Hula Hoops Relay',
+    winCondition:
+      'The class that successfully collects all 3 hula hoops in the shortest time.',
     rules: [
-      'Setiap siswa berbaris sesuai kelas masing-masing.',
-      'Guru memberikan satu hula hoop untuk dioper dari siswa pertama sampai siswa terakhir.',
-      'Ketika hula hoop pertama sudah sampai kepada siswa terakhir, guru memberikan hula hoop kedua.',
-      'Proses dilanjutkan sampai ketiga hula hoop berhasil sampai kepada siswa terakhir.',
-      'Pemenang adalah kelas yang paling cepat mengumpulkan ketiga hula hoop.',
+      'Students line up according to their respective classes.',
+      'The teacher gives the first hula hoop to the first student.',
+      'Students must pass the hula hoop from the first student to the last student in line.',
+      'Once the first hula hoop reaches the last student, the teacher gives the second hula hoop.',
+      'Repeat the process until all 3 hula hoops have reached the last student.',
+      'The winner is the class that successfully collects all 3 hula hoops in the shortest time.',
     ],
     note: null,
   },
 ];
 
 // ============================================================================
-// DATA LOKASI PERMAINAN
+// OFFICIAL LOCATIONS DATA
 // ============================================================================
 export const LOCATIONS_DATA = [
   {
     id: 'lapangan-dalam',
     name: 'Lapangan Dalam',
-    status: 'Terkonfirmasi',
-    description: 'Area utama terbuka di dalam lingkungan sekolah untuk petualangan 5 pos.',
+    status: 'Official Outdoor Area',
+    description:
+      'Main inner school courtyard hosting the Christmas Clues adventure across Pos 1–5 (Grades 1–4) and Pos 1–6 (Grades 5–6).',
     games: ['Treasure Hunt'],
     gameIds: ['treasure-hunt'],
-    mapPosition: { x: 24, y: 42 },
+    mapPosition: { x: 28, y: 50 },
     accent: 'gold',
   },
   {
     id: 'gym',
     name: 'Gym',
-    status: 'Terkonfirmasi',
-    description: 'Area indoor sekolah untuk pertandingan aktif dan lintasan rintangan.',
-    games: ['Volley Balon', 'Halang Rintang'],
-    gameIds: ['volley-balon', 'halang-rintang'],
-    mapPosition: { x: 68, y: 34 },
+    status: 'Official Indoor Arena',
+    description:
+      'Primary indoor sports hall hosting Volley Balon, Halang Rintang, Corn Hole, and Estafet Hula Hoop.',
+    games: ['Volley Balon', 'Halang Rintang', 'Corn Hole', 'Estafet Hula Hoop'],
+    gameIds: ['volley-balon', 'halang-rintang', 'corn-hole', 'estafet-hula-hoop'],
+    mapPosition: { x: 72, y: 50 },
     accent: 'red',
-  },
-  {
-    id: 'tba',
-    name: 'Lokasi akan diumumkan',
-    status: 'Menunggu Pengumuman',
-    description: 'Area permainan untuk kedua lomba berikut masih dalam tahap penentuan panitia.',
-    games: ['Corn Hole', 'Estafet Hula Hoop'],
-    gameIds: ['corn-hole', 'estafet-hula-hoop'],
-    mapPosition: { x: 52, y: 74 },
-    accent: 'emerald',
   },
 ];
 
 // ============================================================================
-// KONFIGURASI JADWAL PERMAINAN (COMING SOON – MUDAH DIEDIT NANTI)
-// Catatan: Ubah `isPublished` menjadi `true` dan isi `slots` ketika panitia
-// sudah merilis jadwal resmi. Jangan menampilkan jam sebelum diumumkan.
+// OFFICIAL CLASS SCHEDULES – CHRISTMAS CELEBRATION 2026
+// Separated cleanly from GAMES so committee can maintain schedules easily.
 // ============================================================================
-export const SCHEDULE_CONFIG = {
-  isPublished: false,
-  comingSoonTitle: 'Game Schedule – Coming Soon',
-  comingSoonSubtitle:
-    'Jadwal resmi dan pembagian waktu setiap permainan sedang disiapkan oleh panitia Christmas Celebration SD Dian Harapan Daan Mogot.',
-  // Template timeline yang dapat langsung diisi oleh panitia di kemudian hari:
-  templateSlots: [
+export const CLASS_SCHEDULES = {
+  sectionTitle: 'CLASS SCHEDULE – CHRISTMAS CELEBRATION 2026',
+  sectionSubtitle:
+    'Official activity schedule for Grades 1–2, Grades 3–4, and Grades 5–6. Highlighted rows mark Treasure Hunt and Gym game sessions.',
+  groups: [
     {
-      step: 'Tahap 1',
-      label: 'Opening & Persiapan Barisan Kelas',
-      time: 'Menunggu Pengumuman',
-      note: 'Informasi waktu akan diperbarui di sini setelah rilis resmi panitia.',
+      id: 'grades-1-2',
+      label: 'GRADES 1–2',
+      subtitle: 'Lower Primary • 5 Treasure Hunt Stations',
+      accent: 'gold',
+      sessions: [
+        {
+          time: '07:15–08:25',
+          activity: 'Treasure Hunt – Lapangan Dalam',
+          highlight: 'treasure',
+        },
+        {
+          time: '08:25–08:35',
+          activity: 'Break – Classroom',
+          highlight: 'none',
+        },
+        {
+          time: '08:40–09:30',
+          activity: 'Games – Gym',
+          highlight: 'gym',
+        },
+        {
+          time: '09:30–10:00',
+          activity: 'Preparation for Dismissal',
+          highlight: 'none',
+        },
+      ],
     },
     {
-      step: 'Tahap 2',
-      label: 'Sesi Permainan Christmas Fun Games',
-      time: 'Menunggu Pengumuman',
-      note: 'Pembagian rotasi kelas untuk 5 permainan akan diumumkan menyusul.',
+      id: 'grades-3-4',
+      label: 'GRADES 3–4',
+      subtitle: 'Middle Primary • 5 Treasure Hunt Stations',
+      accent: 'red',
+      sessions: [
+        {
+          time: '07:15–08:25',
+          activity: 'Games – Gym',
+          highlight: 'gym',
+        },
+        {
+          time: '08:25–08:40',
+          activity: 'Break – Classroom',
+          highlight: 'none',
+        },
+        {
+          time: '08:40–09:25',
+          activity: 'Coloring Activity – Respective Classrooms',
+          highlight: 'none',
+        },
+        {
+          time: '09:25–10:15',
+          activity: 'Treasure Hunt – Lapangan Dalam',
+          highlight: 'treasure',
+        },
+        {
+          time: '10:15–10:30',
+          activity: 'Preparation for Dismissal',
+          highlight: 'none',
+        },
+      ],
     },
     {
-      step: 'Tahap 3',
-      label: 'Penghitungan Skor & Penutupan Acara',
-      time: 'Menunggu Pengumuman',
-      note: 'Pengumuman pemenang dan perayaan Natal bersama.',
+      id: 'grades-5-6',
+      label: 'GRADES 5–6',
+      subtitle: 'Upper Primary • 6 Treasure Hunt Stations (incl. Pos 6)',
+      accent: 'emerald',
+      sessions: [
+        {
+          time: '07:15–08:25',
+          activity: 'Drawing Activity – Respective Classrooms',
+          highlight: 'none',
+        },
+        {
+          time: '08:25–09:25',
+          activity: 'Treasure Hunt – Lapangan Dalam',
+          highlight: 'treasure',
+        },
+        {
+          time: '09:25–09:40',
+          activity: 'Break – Respective Classrooms',
+          highlight: 'none',
+        },
+        {
+          time: '09:40–10:45',
+          activity: 'Games – Gym',
+          highlight: 'gym',
+        },
+        {
+          time: '10:45–11:00',
+          activity: 'Preparation for Dismissal',
+          highlight: 'none',
+        },
+      ],
     },
   ],
 };

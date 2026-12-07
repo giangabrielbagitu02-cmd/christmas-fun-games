@@ -7,6 +7,7 @@ import {
   Clock,
   Info,
   MapPin,
+  Package,
   Sparkles,
   Trophy,
   UserCheck,
@@ -38,6 +39,9 @@ export default function GameDetails({ game, games, onClose, onSelectGame }) {
       : null;
   const nextGame =
     currentIndex >= 0 ? games[(currentIndex + 1) % games.length] : null;
+
+  const standardStations = game?.posts?.filter((p) => !p.isExclusive) || [];
+  const exclusiveStations = game?.posts?.filter((p) => p.isExclusive) || [];
 
   return (
     <AnimatePresence>
@@ -72,12 +76,19 @@ export default function GameDetails({ game, games, onClose, onSelectGame }) {
                   </span>
                   <span className="inline-flex items-center gap-1 rounded-full border border-gold/35 bg-gold/10 px-3 py-0.5 text-xs font-semibold text-gold">
                     <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-                    Lokasi: {game.location}
+                    Location: {game.location}
                   </span>
-                  <span className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-white/10 px-3 py-0.5 text-xs font-semibold text-snow-white">
-                    <Clock className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
-                    {game.durationBadge}
-                  </span>
+                  {game.duration ? (
+                    <span className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-white/10 px-3 py-0.5 text-xs font-semibold text-snow-white">
+                      <Clock className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
+                      Duration: {game.duration}
+                    </span>
+                  ) : (
+                    <span className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-white/10 px-3 py-0.5 text-xs font-semibold text-snow-white">
+                      <Sparkles className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
+                      {game.durationBadge}
+                    </span>
+                  )}
                 </div>
                 <h2
                   id="game-modal-title"
@@ -90,7 +101,7 @@ export default function GameDetails({ game, games, onClose, onSelectGame }) {
               <button
                 type="button"
                 onClick={onClose}
-                aria-label="Tutup detail permainan"
+                aria-label="Close game details"
                 className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-white/10 text-snow-white transition-colors hover:border-gold hover:bg-christmas-red hover:text-snow-white"
               >
                 <X className="h-5 w-5" />
@@ -102,13 +113,13 @@ export default function GameDetails({ game, games, onClose, onSelectGame }) {
               {/* Interactive Special Visual */}
               <GameVisuals game={game} variant="modal" />
 
-              {/* Preparation Alert (e.g., Halang Rintang knee pads) */}
+              {/* Preparation / Station Logic Notice */}
               {game.preparation && (
                 <div className="flex items-start gap-3 rounded-2xl border border-gold/50 bg-gold/15 p-4">
                   <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-gold" aria-hidden="true" />
                   <div>
                     <p className="text-xs font-bold uppercase tracking-wider text-gold">
-                      Persiapan Penting
+                      {game.preparationTitle || 'Special Notice'}
                     </p>
                     <p className="mt-0.5 text-sm font-semibold text-snow-white">
                       {game.preparation}
@@ -122,7 +133,7 @@ export default function GameDetails({ game, games, onClose, onSelectGame }) {
                 <div className="rounded-2xl border border-white/12 bg-dark-bg/65 p-4">
                   <h3 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gold">
                     <UserCheck className="h-4 w-4" aria-hidden="true" />
-                    {game.picLabel}
+                    {game.overallPic ? 'Overall PIC' : 'Assigned Teachers (PIC)'}
                   </h3>
                   <ul className="mt-2.5 space-y-1.5 text-sm font-medium text-snow-white">
                     {game.pic.map((teacher) => (
@@ -134,7 +145,7 @@ export default function GameDetails({ game, games, onClose, onSelectGame }) {
                   </ul>
                   {game.clueTheme && (
                     <div className="mt-3 border-t border-white/10 pt-2.5 text-xs text-snow-muted">
-                      <span className="font-semibold text-gold">Clue Theme:</span>{' '}
+                      <span className="font-semibold text-gold">Theme:</span>{' '}
                       {game.clueTheme}
                     </div>
                   )}
@@ -143,7 +154,7 @@ export default function GameDetails({ game, games, onClose, onSelectGame }) {
                 <div className="rounded-2xl border border-white/12 bg-dark-bg/65 p-4">
                   <h3 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gold">
                     <Users className="h-4 w-4" aria-hidden="true" />
-                    Peserta
+                    Participants
                   </h3>
                   <p className="mt-2.5 text-sm font-semibold text-snow-white">
                     {game.participants}
@@ -161,36 +172,85 @@ export default function GameDetails({ game, games, onClose, onSelectGame }) {
                 </div>
               </div>
 
-              {/* Petugas Pos (Treasure Hunt 5 Checkpoints) */}
-              {game.posts.length > 0 && (
-                <div className="rounded-2xl border border-gold/25 bg-dark-bg/65 p-4 sm:p-5">
+              {/* Equipment List */}
+              {game.equipment && game.equipment.length > 0 && (
+                <div className="rounded-2xl border border-white/12 bg-dark-bg/65 p-4 sm:p-5">
                   <h3 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gold">
-                    <Sparkles className="h-4 w-4" aria-hidden="true" />
-                    Petugas Pos (Pos 1 – Pos 5)
+                    <Package className="h-4 w-4" aria-hidden="true" />
+                    Equipment
                   </h3>
-                  <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
-                    {game.posts.map((post) => (
-                      <div
-                        key={post.pos}
-                        className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-pine-card/75 px-3.5 py-2.5"
+                  <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+                    {game.equipment.map((item) => (
+                      <li
+                        key={item}
+                        className="flex items-start gap-2.5 rounded-xl border border-white/10 bg-pine-card/65 px-3.5 py-2.5 text-sm text-snow-white"
                       >
-                        <span className="shrink-0 rounded-lg bg-gold/20 px-2.5 py-1 font-mono text-xs font-bold text-gold">
-                          {post.pos}
-                        </span>
-                        <span className="text-right text-sm font-medium text-snow-white">
-                          {post.officers}
-                        </span>
-                      </div>
+                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" aria-hidden="true" />
+                        <span>{item}</span>
+                      </li>
                     ))}
-                  </div>
+                  </ul>
                 </div>
               )}
 
-              {/* Peraturan Permainan */}
+              {/* Station Assignments (Treasure Hunt: Pos 1–5 vs Exclusive Pos 6) */}
+              {game.posts.length > 0 && (
+                <div className="space-y-4 rounded-2xl border border-gold/25 bg-dark-bg/65 p-4 sm:p-5">
+                  <div>
+                    <h3 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gold">
+                      <Sparkles className="h-4 w-4" aria-hidden="true" />
+                      Station Assignments — Pos 1–5 (Grades 1–4 &amp; Grades 5–6)
+                    </h3>
+                    <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
+                      {standardStations.map((post) => (
+                        <div
+                          key={post.pos}
+                          className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-pine-card/75 px-3.5 py-2.5"
+                        >
+                          <span className="shrink-0 rounded-lg bg-gold/20 px-2.5 py-1 font-mono text-xs font-bold text-gold">
+                            {post.pos}
+                          </span>
+                          <span className="text-right text-sm font-medium text-snow-white">
+                            {post.officers}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {exclusiveStations.length > 0 && (
+                    <div className="border-t border-white/10 pt-3">
+                      <h4 className="mb-2.5 text-xs font-bold uppercase tracking-wider text-[#ffb4b4]">
+                        Additional Station — Exclusive for Grades 5–6
+                      </h4>
+                      {exclusiveStations.map((post) => (
+                        <div
+                          key={post.pos}
+                          className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-christmas-red/60 bg-christmas-red/20 px-4 py-3"
+                        >
+                          <div className="flex items-center gap-2.5">
+                            <span className="shrink-0 rounded-lg bg-christmas-red px-2.5 py-1 font-mono text-xs font-bold text-snow-white">
+                              {post.pos}
+                            </span>
+                            <span className="rounded-full border border-gold/50 bg-gold/15 px-2.5 py-0.5 text-[11px] font-bold text-gold">
+                              {post.gradesScope}
+                            </span>
+                          </div>
+                          <span className="text-sm font-bold text-snow-white">
+                            {post.officers}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* Game Rules */}
               <div className="rounded-2xl border border-white/12 bg-dark-bg/65 p-4 sm:p-5">
                 <h3 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gold">
                   <Trophy className="h-4 w-4" aria-hidden="true" />
-                  Peraturan Permainan
+                  Game Rules
                 </h3>
                 <ol className="mt-3 space-y-2.5">
                   {game.rules.map((rule, idx) => (
@@ -207,13 +267,24 @@ export default function GameDetails({ game, games, onClose, onSelectGame }) {
                 </ol>
               </div>
 
-              {/* Extra Note (e.g., Volley Balon 5 min + 1 min tie-breaker) */}
+              {/* Winner Criteria */}
+              <div className="rounded-2xl border border-christmas-red/45 bg-christmas-red/15 p-4">
+                <h3 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gold">
+                  <Trophy className="h-4 w-4" aria-hidden="true" />
+                  Winner Criteria
+                </h3>
+                <p className="mt-1 text-sm font-medium text-snow-white">
+                  {game.winCondition}
+                </p>
+              </div>
+
+              {/* Extra Note */}
               {game.note && (
                 <div className="flex items-start gap-3 rounded-2xl border border-white/15 bg-forest-green/35 p-4">
                   <Info className="mt-0.5 h-5 w-5 shrink-0 text-gold" aria-hidden="true" />
                   <div>
                     <p className="text-xs font-bold uppercase tracking-wider text-gold">
-                      Catatan
+                      Note
                     </p>
                     <p className="mt-0.5 text-sm text-snow-white">{game.note}</p>
                   </div>
@@ -238,7 +309,7 @@ export default function GameDetails({ game, games, onClose, onSelectGame }) {
                 onClick={onClose}
                 className="min-h-[44px] cursor-pointer rounded-xl bg-christmas-red px-5 py-2 text-xs font-bold text-snow-white transition-colors hover:bg-[#d32f2f]"
               >
-                Tutup
+                Close
               </button>
 
               <button

@@ -94,7 +94,7 @@ export default function Hero() {
             </div>
             <div className="flex items-center gap-2">
               <Users className="h-4 w-4 text-gold" aria-hidden="true" />
-              <span>5 Permainan Seru • Kelas 1–6</span>
+              <span>5 Official Games • Grades 1–6</span>
             </div>
           </div>
         </motion.div>

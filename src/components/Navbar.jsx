@@ -94,13 +94,14 @@ export default function Navbar({
         </div>
 
         {/* Right Controls: Music Toggle & Mobile Menu Button */}
-        <div className="flex items-center gap-2.5">
+        <div className="relative z-10 flex items-center gap-2.5">
           <button
             type="button"
+            id="music-toggle-btn"
             onClick={onToggleMusic}
             aria-pressed={musicPlaying}
             aria-label={musicPlaying ? 'Matikan musik Natal' : 'Putar musik Natal'}
-            className={`flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-semibold transition-all duration-200 sm:text-sm ${
+            className={`pointer-events-auto flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-semibold transition-all duration-200 sm:text-sm ${
               musicPlaying
                 ? 'border-gold bg-gold/20 text-gold shadow-gold-glow'
                 : 'border-white/20 bg-pine-card/75 text-snow-white/90 hover:border-gold/50 hover:text-gold'

@@ -55,22 +55,30 @@ export default function App() {
     return () => observer.disconnect();
   }, []);
 
-  // Local music toggle handler (default OFF)
+  // Set initial audio volume (45%) on mount without autoplaying
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    audio.volume = MUSIC_CONFIG.volume ?? 0.45;
+  }, []);
+
+  // Local music toggle handler (default OFF, synced with real audio state)
   const handleToggleMusic = async () => {
     const audio = audioRef.current;
     if (!audio) return;
 
-    if (musicPlaying) {
+    if (!audio.paused) {
       audio.pause();
       setMusicPlaying(false);
       return;
     }
 
     try {
-      audio.volume = 0.45;
+      audio.volume = MUSIC_CONFIG.volume ?? 0.45;
       await audio.play();
       setMusicPlaying(true);
-    } catch {
+    } catch (error) {
+      console.error('Background music playback failed:', error);
       setMusicPlaying(false);
     }
   };
@@ -79,7 +87,22 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <div className="relative min-h-dvh bg-dark-bg text-snow-white">
         {/* Local replaceable Christmas background music */}
-        <audio ref={audioRef} src={MUSIC_CONFIG.src} loop preload="none" />
+        <audio
+          ref={audioRef}
+          loop
+          preload="metadata"
+          onPlay={() => setMusicPlaying(true)}
+          onPause={() => setMusicPlaying(false)}
+          onError={(e) => {
+            console.error('Audio element error:', e.currentTarget.error);
+            setMusicPlaying(false);
+          }}
+        >
+          <source src={MUSIC_CONFIG.src} type="audio/mpeg" />
+          {MUSIC_CONFIG.mpegSrc && (
+            <source src={MUSIC_CONFIG.mpegSrc} type="audio/mpeg" />
+          )}
+        </audio>
 
         {/* Loading Overlay */}
         <LoadingScreen isVisible={loading} />
@@ -116,9 +139,9 @@ export default function App() {
                   Explore The Five Games
                 </h2>
                 <p className="mt-3 text-base text-snow-muted sm:text-lg">
-                  Klik kartu permainan atau tombol{' '}
+                  Click any game card or{' '}
                   <span className="font-semibold text-gold">VIEW DETAILS</span>{' '}
-                  untuk melihat daftar PIC guru, jumlah peserta, peraturan lengkap, serta simulasi visual interaktif.
+                  to inspect official PIC assignments, participants, equipment, rules, and interactive simulations.
                 </p>
               </motion.div>
 
@@ -145,7 +168,7 @@ export default function App() {
             </div>
           </section>
 
-          {/* Rules Hub, Animated Scoreboard Criteria & Coming Soon Schedule */}
+          {/* Rules Hub, Animated Scoreboard Criteria & Official Class Schedules */}
           <RulesAndSchedule onSelectGame={setSelectedGame} />
 
           {/* Campus Locations & Interactive Mini Map */}

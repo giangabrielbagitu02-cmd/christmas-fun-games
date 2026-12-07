@@ -25,12 +25,12 @@ christmas-fun-games/
 │   │   ├── GameCard.jsx         # Kartu permainan glassmorphism dengan efek 3D tilt
 │   │   ├── GameDetails.jsx      # Modal popup detail permainan dengan Framer Motion
 │   │   ├── GameVisuals.jsx      # Simulasi visual khusus untuk 5 permainan
-│   │   ├── RulesAndSchedule.jsx # Ringkasan peraturan, scoreboard & jadwal Coming Soon
-│   │   ├── Locations.jsx        # Informasi lokasi & mini map interaktif
+│   │   ├── RulesAndSchedule.jsx # Peraturan resmi, scoreboard & jadwal kelas (Grades 1–6)
+│   │   ├── Locations.jsx        # Informasi lokasi (Lapangan Dalam & Gym) + mini map interaktif
 │   │   ├── Countdown.jsx        # Hitung mundur real-time menuju Rabu, 16 Desember 2026
 │   │   └── Footer.jsx           # Penutup acara dengan animasi bintang & salju
 │   ├── data/
-│   │   └── games.js             # Seluruh data game, PIC, lokasi, & konfigurasi jadwal
+│   │   └── games.js             # Seluruh data game, PIC, peralatan, lokasi, & CLASS_SCHEDULES
 │   ├── App.jsx
 │   ├── main.jsx
 │   └── index.css
@@ -60,6 +60,6 @@ christmas-fun-games/
 
 ## Cara Memperbarui Data Acara, Jadwal, atau Musik
 
-- **Memperbarui PIC, Lokasi, atau Peraturan:** Edit file `src/data/games.js`.
-- **Memperbarui Jadwal Resmi:** Buka `SCHEDULE_CONFIG` di `src/data/games.js`, ganti teks `"Menunggu Pengumuman"` pada `templateSlots` dengan jam resmi dari panitia, lalu ubah `comingSoonTitle` jika jadwal sudah dipublikasikan.
+- **Memperbarui PIC, Peralatan, Lokasi, atau Peraturan:** Edit `GAMES` dan `LOCATIONS_DATA` di file `src/data/games.js`.
+- **Memperbarui Jadwal Resmi Kelas:** Edit `CLASS_SCHEDULES` di `src/data/games.js`.
 - **Mengganti Musik Latar:** Letakkan file audio `.mp3` atau `.wav` ke dalam folder `public/music/`, lalu perbarui nilai `MUSIC_CONFIG.src` pada `src/data/games.js`.
