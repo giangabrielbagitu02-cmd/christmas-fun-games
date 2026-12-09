@@ -1,5 +1,5 @@
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
-import { ArrowRight, Clock, MapPin, Users } from 'lucide-react';
+import { ArrowRight, Clock, MapPin, ShieldAlert, Users } from 'lucide-react';
 import GameVisuals from './GameVisuals';
 
 const TONE_CLASSES = {
@@ -109,12 +109,19 @@ export default function GameCard({ game, index, onSelect }) {
             )}
           </div>
 
-          <p className="mb-4 truncate text-xs text-snow-muted">
+          <p className="mb-3 truncate text-xs text-snow-muted">
             <span className="font-semibold text-snow-white">
               {game.overallPic ? 'Overall PIC' : 'PIC'}:
             </span>{' '}
             {game.pic.join(', ')}
           </p>
+
+          {game.cardNotice && (
+            <div className="mb-3 flex items-center gap-2 rounded-xl border border-gold/45 bg-gold/15 px-3 py-2 text-xs font-semibold text-gold">
+              <ShieldAlert className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>{game.cardNotice}</span>
+            </div>
+          )}
 
           <button
             type="button"

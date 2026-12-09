@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   AlertTriangle,
+  Award,
   CalendarClock,
   CheckCircle2,
   Clock,
@@ -9,13 +10,15 @@ import {
   Info,
   MapPin,
   Package,
+  Palette,
+  PenTool,
   ScrollText,
   Sparkles,
   Trophy,
   UserCheck,
   Users,
 } from 'lucide-react';
-import { CLASS_SCHEDULES, GAMES } from '../data/games';
+import { CLASS_ART_ACTIVITIES, CLASS_SCHEDULES, GAMES } from '../data/games';
 
 const SCHEDULE_ACCENTS = {
   gold: {
@@ -275,20 +278,40 @@ export default function RulesAndSchedule({ onSelectGame }) {
                     <div className="rounded-2xl border border-gold/25 bg-dark-bg/60 p-4">
                       <h4 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gold">
                         <Sparkles className="h-4 w-4" aria-hidden="true" />
-                        Station Assignments ({activeGame.clueTheme})
+                        Pembagian Ruangan ({activeGame.clueTheme})
                       </h4>
+                      <p className="mt-1.5 text-xs text-snow-muted">
+                        Sistem Room to Room: berpindah antar ruangan pos.
+                      </p>
+
+                      <div className="mt-2.5 overflow-hidden rounded-xl border border-white/12 bg-pine-card/65">
+                        <table className="w-full border-collapse text-left text-xs">
+                          <thead>
+                            <tr className="border-b border-white/12 bg-dark-bg/85 uppercase tracking-wider text-gold">
+                              <th scope="col" className="px-3 py-2 font-mono font-bold">
+                                Pos
+                              </th>
+                              <th scope="col" className="px-3 py-2 font-bold">
+                                Ruangan
+                              </th>
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-white/10">
+                            {standardStations.map((p) => (
+                              <tr key={p.pos}>
+                                <td className="whitespace-nowrap px-3 py-2 font-mono font-bold text-gold">
+                                  {p.pos}
+                                </td>
+                                <td className="px-3 py-2 font-semibold text-snow-white">
+                                  {p.room}
+                                </td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+
                       <div className="mt-2.5 space-y-2">
-                        {standardStations.map((p) => (
-                          <div
-                            key={p.pos}
-                            className="flex items-center justify-between gap-2 rounded-lg border border-white/10 bg-pine-card/80 px-3 py-2 text-xs"
-                          >
-                            <span className="font-mono font-bold text-gold">{p.pos}</span>
-                            <span className="text-right font-medium text-snow-white">
-                              {p.officers}
-                            </span>
-                          </div>
-                        ))}
                         {exclusiveStations.map((p) => (
                           <div
                             key={p.pos}
@@ -303,7 +326,7 @@ export default function RulesAndSchedule({ onSelectGame }) {
                               </span>
                             </div>
                             <span className="font-bold text-snow-white">
-                              {p.officers}
+                              {p.room}
                             </span>
                           </div>
                         ))}
@@ -488,6 +511,95 @@ export default function RulesAndSchedule({ onSelectGame }) {
               );
             })}
           </div>
+
+          {/* ============================================================== */}
+          {/* KEGIATAN MEWARNAI & MENGGAMBAR (PENYAMPAIAN KARYA TERBAIK)     */}
+          {/* ============================================================== */}
+          <motion.div
+            initial={{ y: 16 }}
+            whileInView={{ y: 0 }}
+            viewport={{ once: true, amount: 0.05 }}
+            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+            className="mt-12"
+          >
+            <div className="mx-auto max-w-2xl text-center">
+              <h3 className="font-display text-2xl font-extrabold tracking-tight text-snow-white sm:text-3xl">
+                {CLASS_ART_ACTIVITIES.sectionTitle}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-snow-muted sm:text-base">
+                {CLASS_ART_ACTIVITIES.sectionSubtitle}
+              </p>
+            </div>
+
+            <div className="mt-6 grid gap-6 md:grid-cols-2">
+              {CLASS_ART_ACTIVITIES.items.map((activity) => {
+                const isColoring = activity.id === 'mewarnai';
+                const IconComponent = isColoring ? Palette : PenTool;
+                const accentBorder = isColoring
+                  ? 'border-gold/45'
+                  : 'border-christmas-red/50';
+                const badgeStyle = isColoring
+                  ? 'bg-gold/20 text-gold border-gold/45'
+                  : 'bg-christmas-red/25 text-[#ffb4b4] border-christmas-red/50';
+                const recipientBox = isColoring
+                  ? 'border-gold/50 bg-gold/15 text-gold'
+                  : 'border-christmas-red/55 bg-christmas-red/20 text-snow-white';
+
+                return (
+                  <div
+                    key={activity.id}
+                    className={`glass-card flex flex-col justify-between rounded-3xl border p-5 sm:p-6 ${accentBorder}`}
+                  >
+                    <div>
+                      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/12 pb-4">
+                        <div className="flex items-center gap-3">
+                          <div
+                            className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border ${badgeStyle}`}
+                          >
+                            <IconComponent className="h-5 w-5" aria-hidden="true" />
+                          </div>
+                          <div>
+                            <h4 className="font-display text-xl font-extrabold text-snow-white">
+                              {activity.title}
+                            </h4>
+                            <p className="font-mono text-xs font-semibold text-gold">
+                              {activity.gradesLabel}
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+
+                      <ol className="mt-4 space-y-2.5">
+                        {activity.steps.map((step, stepIdx) => (
+                          <li
+                            key={step}
+                            className="flex items-start gap-3 rounded-xl border border-white/10 bg-dark-bg/65 p-3 text-sm leading-relaxed text-snow-white"
+                          >
+                            <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-gold/40 bg-forest-green font-mono text-xs font-bold text-gold">
+                              {stepIdx + 1}
+                            </span>
+                            <span>{step}</span>
+                          </li>
+                        ))}
+                      </ol>
+                    </div>
+
+                    <div
+                      className={`mt-5 flex items-center justify-between gap-3 rounded-2xl border px-4 py-3 ${recipientBox}`}
+                    >
+                      <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider">
+                        <Award className="h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
+                        Pengumpulan 5 Karya Terbaik
+                      </span>
+                      <span className="rounded-lg bg-dark-bg/85 px-3 py-1 font-display text-sm font-extrabold text-gold border border-gold/35">
+                        Kepada {activity.submissionTo}
+                      </span>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </motion.div>
         </div>
       </section>
     </>

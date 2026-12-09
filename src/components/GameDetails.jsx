@@ -193,35 +193,53 @@ export default function GameDetails({ game, games, onClose, onSelectGame }) {
                 </div>
               )}
 
-              {/* Station Assignments (Treasure Hunt: Pos 1–5 vs Exclusive Pos 6) */}
+              {/* Room Allocation Table & Pos 6 (Treasure Hunt: Room to Room) */}
               {game.posts.length > 0 && (
                 <div className="space-y-4 rounded-2xl border border-gold/25 bg-dark-bg/65 p-4 sm:p-5">
                   <div>
                     <h3 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gold">
                       <Sparkles className="h-4 w-4" aria-hidden="true" />
-                      Station Assignments — Pos 1–5 (Grades 1–4 &amp; Grades 5–6)
+                      Pembagian Ruangan Treasure Hunt — Pos 1–5 (Grades 1–4 &amp; Grades 5–6)
                     </h3>
-                    <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
-                      {standardStations.map((post) => (
-                        <div
-                          key={post.pos}
-                          className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-pine-card/75 px-3.5 py-2.5"
-                        >
-                          <span className="shrink-0 rounded-lg bg-gold/20 px-2.5 py-1 font-mono text-xs font-bold text-gold">
-                            {post.pos}
-                          </span>
-                          <span className="text-right text-sm font-medium text-snow-white">
-                            {post.officers}
-                          </span>
-                        </div>
-                      ))}
+                    <p className="mt-1.5 text-xs leading-relaxed text-snow-muted">
+                      Sistem <span className="font-semibold text-gold">Room to Room</span>: siswa berpindah dari satu ruangan pos ke ruangan lainnya untuk menyelesaikan tantangan.
+                    </p>
+
+                    <div className="mt-3 overflow-hidden rounded-xl border border-white/15 bg-pine-card/65">
+                      <table className="w-full border-collapse text-left text-sm">
+                        <thead>
+                          <tr className="border-b border-white/15 bg-dark-bg/85 text-xs uppercase tracking-wider text-gold">
+                            <th scope="col" className="px-4 py-2.5 font-mono font-bold">
+                              Pos
+                            </th>
+                            <th scope="col" className="px-4 py-2.5 font-bold">
+                              Ruangan
+                            </th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-white/10">
+                          {standardStations.map((post) => (
+                            <tr
+                              key={post.pos}
+                              className="transition-colors hover:bg-white/5"
+                            >
+                              <td className="whitespace-nowrap px-4 py-2.5 font-mono text-xs font-bold text-gold">
+                                {post.pos}
+                              </td>
+                              <td className="px-4 py-2.5 font-semibold text-snow-white">
+                                {post.room}
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
                     </div>
                   </div>
 
                   {exclusiveStations.length > 0 && (
                     <div className="border-t border-white/10 pt-3">
                       <h4 className="mb-2.5 text-xs font-bold uppercase tracking-wider text-[#ffb4b4]">
-                        Additional Station — Exclusive for Grades 5–6
+                        Pos Tambahan — Khusus Grades 5–6
                       </h4>
                       {exclusiveStations.map((post) => (
                         <div
@@ -237,7 +255,7 @@ export default function GameDetails({ game, games, onClose, onSelectGame }) {
                             </span>
                           </div>
                           <span className="text-sm font-bold text-snow-white">
-                            {post.officers}
+                            {post.room}
                           </span>
                         </div>
                       ))}

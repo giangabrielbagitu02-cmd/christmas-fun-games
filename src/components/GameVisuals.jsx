@@ -68,7 +68,7 @@ function TreasureHuntVisual({ variant = 'card', game }) {
       <div className="relative flex flex-wrap items-center justify-between gap-2 pb-2">
         <span className="inline-flex items-center gap-1.5 text-xs font-bold tracking-wider text-gold uppercase">
           <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-          Christmas Clues Trail
+          Room to Room • Christmas Clues
         </span>
         <span className="inline-flex items-center gap-1 rounded-full bg-christmas-red/85 px-2.5 py-0.5 text-[11px] font-bold text-snow-white">
           <Gift className="h-3 w-3 text-gold" aria-hidden="true" />
@@ -214,7 +214,9 @@ function TreasureHuntVisual({ variant = 'card', game }) {
               )}
             </div>
             <p className="mt-0.5 text-sm font-medium text-snow-white">
-              Assigned: {posts[activePos].officers}
+              {posts[activePos].isExclusive
+                ? `PIC Pos 6: ${posts[activePos].room}`
+                : `Ruangan: ${posts[activePos].room}`}
             </p>
           </div>
           <button
@@ -400,7 +402,7 @@ function HalangRintangVisual({ variant = 'card' }) {
         </span>
         <span className="inline-flex items-center gap-1 rounded-lg bg-gold/15 px-2.5 py-1 text-[11px] font-semibold text-gold border border-gold/30">
           <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-          Bring Knee Protectors (Deker)
+          Bawa Decker (Knee Protector)
         </span>
       </div>
 

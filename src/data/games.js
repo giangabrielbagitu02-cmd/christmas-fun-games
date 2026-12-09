@@ -45,26 +45,32 @@ export const GAMES = [
     id: 'treasure-hunt',
     number: '01',
     name: 'TREASURE HUNT',
-    shortTag: 'Christmas Clues • 5–6 Stations',
+    shortTag: 'Room to Room • Christmas Clues (5–6 Pos)',
     location: 'Lapangan Dalam',
     locationZoneId: 'lapangan-dalam',
     accentColor: '#F5C542',
     badgeTone: 'gold',
     shortDescription:
-      'An exciting mission searching for Christmas-themed objects across 5 stations (Grades 1–4) or 6 stations (Grades 5–6) guided by station teachers.',
+      'Petualangan dengan sistem Room to Room berpindah antar ruangan pos: Grades 1–4 menyelesaikan 5 pos (Pos 1–5) dan Grades 5–6 menyelesaikan 6 pos (Pos 1–6).',
     overallPic: 'Ms. Lina',
     picLabel: 'Overall PIC',
     pic: ['Ms. Lina'],
     clueTheme: 'Christmas Clues',
+    systemInfo: [
+      'Treasure Hunt dilaksanakan menggunakan sistem Room to Room.',
+      'Siswa berpindah dari satu ruangan ke ruangan lainnya untuk menyelesaikan tantangan.',
+      'Setiap pos memiliki ruangan atau lokasi yang sudah ditentukan.',
+      'Grades 1–4 mengikuti 5 pos (Pos 1–Pos 5), sedangkan Grades 5–6 mengikuti 6 pos (Pos 1–Pos 6).',
+    ],
     posts: [
-      { pos: 'Pos 1', officers: 'Bu Sonya and Zheng Laoshi', gradesScope: 'Grades 1–6', isExclusive: false },
-      { pos: 'Pos 2', officers: 'Bu Ayu and Bu Julia', gradesScope: 'Grades 1–6', isExclusive: false },
-      { pos: 'Pos 3', officers: 'Stella Laoshi and Ella Laoshi', gradesScope: 'Grades 1–6', isExclusive: false },
-      { pos: 'Pos 4', officers: 'Bu Indar and He Laoshi', gradesScope: 'Grades 1–6', isExclusive: false },
-      { pos: 'Pos 5', officers: 'Ms. Santi and Mr. Ryan', gradesScope: 'Grades 1–6', isExclusive: false },
+      { pos: 'Pos 1', room: 'Mr. Henry', gradesScope: 'Grades 1–6', isExclusive: false },
+      { pos: 'Pos 2', room: 'Ms. Jess', gradesScope: 'Grades 1–6', isExclusive: false },
+      { pos: 'Pos 3', room: 'Lobi SMA', gradesScope: 'Grades 1–6', isExclusive: false },
+      { pos: 'Pos 4', room: 'Ms. Indah', gradesScope: 'Grades 1–6', isExclusive: false },
+      { pos: 'Pos 5', room: 'Mr. Yoel', gradesScope: 'Grades 1–6', isExclusive: false },
       {
         pos: 'Pos 6',
-        officers: 'Ms. Lina',
+        room: 'Ms. Lina',
         gradesScope: 'EXCLUSIVE for Grades 5–6',
         isExclusive: true,
       },
@@ -76,23 +82,23 @@ export const GAMES = [
     participants: 'All students.',
     participantSummary: 'All students',
     participantBreakdown: [
-      'Grades 1–4: 5 stations (Pos 1–Pos 5)',
-      'Grades 5–6: 6 stations (Pos 1–Pos 6)',
+      'Grades 1–4: 5 pos (Pos 1–Pos 5)',
+      'Grades 5–6: 6 pos (Pos 1–Pos 6)',
     ],
     equipment: [],
     preparation:
-      'Grades 1–4 complete Pos 1–Pos 5 (5 stations). Pos 6 with Ms. Lina is an additional station exclusively for Grades 5–6.',
-    preparationTitle: 'Station Logic (Grades 1–4 vs Grades 5–6)',
+      'Sistem Room to Room: siswa berpindah dari satu ruangan ke ruangan pos sesuai tabel pembagian ruangan. Grades 1–4 menyelesaikan 5 pos (Pos 1–Pos 5), sedangkan Grades 5–6 menyelesaikan 6 pos termasuk Pos 6 eksklusif bersama Ms. Lina.',
+    preparationTitle: 'Ketentuan Room to Room & Jenjang Pos',
     duration: null,
-    durationBadge: '5–6 Stations',
+    durationBadge: 'Room to Room • 5–6 Pos',
     winCondition:
       'The class that completes all assigned stations correctly in the shortest time.',
     rules: [
-      'Teachers assigned to each station prepare the clues for their respective stations.',
-      'Grades 1–4 will complete 5 stations.',
-      'Grades 5–6 will complete 6 stations.',
-      'Students search for Christmas-themed objects based on clues provided at each station.',
-      'Students must complete the missions correctly.',
+      'Treasure Hunt dilaksanakan menggunakan sistem Room to Room: siswa berpindah dari satu ruangan ke ruangan lainnya untuk menyelesaikan tantangan.',
+      'Setiap pos memiliki ruangan atau lokasi yang sudah ditentukan sesuai pembagian ruangan panitia.',
+      'Grades 1–4 will complete 5 stations (Pos 1–Pos 5).',
+      'Grades 5–6 will complete 6 stations (Pos 1–Pos 5 plus Pos 6 exclusive with Ms. Lina).',
+      'Students search for Christmas-themed objects and complete missions based on clues provided at each station.',
       'The winner is the class that completes all assigned stations correctly in the shortest time.',
     ],
     note: 'Ms. Lina serves as Overall PIC and leads the exclusive Pos 6 station for Grades 5–6.',
@@ -153,13 +159,15 @@ export const GAMES = [
       'Grades 3–6: 20 students per class.',
     ],
     equipment: [
-      'Knee protectors (decker) — students are encouraged to bring or wear them',
+      'Decker (Knee Protector) — Siswa diharapkan membawa atau memakai pelindung lutut',
       'Trays',
       'Chopsticks: 120 pieces (2 packs)',
       'PVC pipes: 6 bags',
     ],
-    preparation: 'Students are encouraged to bring or wear knee protectors (decker) for safety during the obstacle course.',
-    preparationTitle: 'Important Preparation Notice',
+    preparation:
+      'Siswa diharapkan membawa Decker (Knee Protector) untuk melindungi lutut selama mengikuti permainan Halang Rintang.',
+    preparationTitle: 'Perhatian untuk Siswa (Perlengkapan)',
+    cardNotice: 'Perhatian: Bawa Decker (Knee Protector)',
     duration: '5 minutes',
     durationBadge: '5 Minutes',
     winCondition:
@@ -258,7 +266,7 @@ export const LOCATIONS_DATA = [
     name: 'Lapangan Dalam',
     status: 'Official Outdoor Area',
     description:
-      'Main inner school courtyard hosting the Christmas Clues adventure across Pos 1–5 (Grades 1–4) and Pos 1–6 (Grades 5–6).',
+      'Koordinasi utama & titik kumpul Treasure Hunt sistem Room to Room melewati ruangan Pos 1–5 (Grades 1–4) dan Pos 1–6 (Grades 5–6).',
     games: ['Treasure Hunt'],
     gameIds: ['treasure-hunt'],
     mapPosition: { x: 28, y: 50 },
@@ -378,6 +386,41 @@ export const CLASS_SCHEDULES = {
           activity: 'Preparation for Dismissal',
           highlight: 'none',
         },
+      ],
+    },
+  ],
+};
+
+// ============================================================================
+// OFFICIAL CLASS ART ACTIVITIES (MEWARNAI & MENGGAMBAR)
+// ============================================================================
+export const CLASS_ART_ACTIVITIES = {
+  sectionTitle: 'Kegiatan Mewarnai & Menggambar',
+  sectionSubtitle:
+    'Ketentuan pelaksanaan kegiatan di kelas masing-masing sesuai rundown serta pengumpulan 5 hasil karya terbaik.',
+  items: [
+    {
+      id: 'mewarnai',
+      title: 'Mewarnai (Coloring Activity)',
+      gradesLabel: 'Grades 3–4 • 08:40–09:25',
+      accent: 'gold',
+      submissionTo: 'Ms. Indah',
+      steps: [
+        'Siswa mengikuti kegiatan mewarnai di kelas masing-masing sesuai rundown.',
+        'Pilih 5 hasil karya terbaik.',
+        'Kirimkan 5 hasil terbaik kepada Ms. Indah.',
+      ],
+    },
+    {
+      id: 'menggambar',
+      title: 'Menggambar (Drawing Activity)',
+      gradesLabel: 'Grades 5–6 • 07:15–08:25',
+      accent: 'red',
+      submissionTo: 'Mr. Yoel',
+      steps: [
+        'Siswa mengikuti kegiatan menggambar di kelas masing-masing sesuai rundown.',
+        'Pilih 5 hasil karya terbaik.',
+        'Kirimkan 5 hasil terbaik kepada Mr. Yoel.',
       ],
     },
   ],

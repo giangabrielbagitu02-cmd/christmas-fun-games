@@ -90,7 +90,7 @@ export default function App() {
         <audio
           ref={audioRef}
           loop
-          preload="metadata"
+          preload="none"
           onPlay={() => setMusicPlaying(true)}
           onPause={() => setMusicPlaying(false)}
           onError={(e) => {
