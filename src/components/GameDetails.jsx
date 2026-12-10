@@ -179,7 +179,11 @@ export default function GameDetails({ game, games, onClose, onSelectGame }) {
                     <Package className="h-4 w-4" aria-hidden="true" />
                     Equipment
                   </h3>
-                  <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+                  <ul
+                    className={`mt-3 grid gap-2 ${
+                      game.equipment.length === 1 ? 'grid-cols-1' : 'sm:grid-cols-2'
+                    }`}
+                  >
                     {game.equipment.map((item) => (
                       <li
                         key={item}

@@ -196,7 +196,11 @@ export default function RulesAndSchedule({ onSelectGame }) {
                         <Package className="h-4 w-4" aria-hidden="true" />
                         Equipment
                       </h4>
-                      <ul className="mt-2.5 grid gap-2 sm:grid-cols-2">
+                      <ul
+                        className={`mt-2.5 grid gap-2 ${
+                          activeGame.equipment.length === 1 ? 'grid-cols-1' : 'sm:grid-cols-2'
+                        }`}
+                      >
                         {activeGame.equipment.map((eq) => (
                           <li
                             key={eq}
@@ -486,7 +490,11 @@ export default function RulesAndSchedule({ onSelectGame }) {
                                       : 'bg-dark-bg/75 text-[#ffb4b4] border border-christmas-red/50'
                                   }`}
                                 >
-                                  {isTreasure ? 'Lapangan Dalam' : 'Gym Games'}
+                                  {isTreasure
+                                    ? session.activity.includes('Room to Room')
+                                      ? 'Room to Room'
+                                      : 'Lapangan Dalam'
+                                    : 'Gym Games'}
                                 </span>
                               )}
                             </div>

@@ -96,8 +96,6 @@ export const GAMES = [
     rules: [
       'Treasure Hunt dilaksanakan menggunakan sistem Room to Room: siswa berpindah dari satu ruangan ke ruangan lainnya untuk menyelesaikan tantangan.',
       'Setiap pos memiliki ruangan atau lokasi yang sudah ditentukan sesuai pembagian ruangan panitia.',
-      'Grades 1–4 will complete 5 stations (Pos 1–Pos 5).',
-      'Grades 5–6 will complete 6 stations (Pos 1–Pos 5 plus Pos 6 exclusive with Ms. Lina).',
       'Students search for Christmas-themed objects and complete missions based on clues provided at each station.',
       'The winner is the class that completes all assigned stations correctly in the shortest time.',
     ],
@@ -160,9 +158,6 @@ export const GAMES = [
     ],
     equipment: [
       'Decker (Knee Protector) — Siswa diharapkan membawa atau memakai pelindung lutut',
-      'Trays',
-      'Chopsticks: 120 pieces (2 packs)',
-      'PVC pipes: 6 bags',
     ],
     preparation:
       'Siswa diharapkan membawa Decker (Knee Protector) untuk melindungi lutut selama mengikuti permainan Halang Rintang.',
@@ -302,7 +297,7 @@ export const CLASS_SCHEDULES = {
       sessions: [
         {
           time: '07:15–08:25',
-          activity: 'Treasure Hunt – Lapangan Dalam',
+          activity: 'Treasure Hunt – Room to Room',
           highlight: 'treasure',
         },
         {
